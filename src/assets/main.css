@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+
+@font-face {
+    font-family: 'Geist';
+    src: url('./fonts/Geist.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Geist';
+    src: url('./fonts/Geist.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Geist';
+    src: url('./fonts/Geist-Italic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    --color-primary: oklch(61.317% 0.10445 196.473);
+    --color-tertiary: oklch(54.118% 0.09075 195.83);
+    --color-secondary: oklab(100% 0 -0.00011);
+    --color-text: oklch(17.882% 0.00164 16.627);
+    --color-background: oklch(98.191% 0.00603 224.244);
+    --color-border: oklch(82.344% 0.00009 271.152);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+    --color-primary: oklch(61.317% 0.10445 196.473);
+    --color-tertiary: oklch(54.118% 0.09075 195.83);
+    --color-secondary: oklab(100% 0 -0.00011);
+    --color-text: oklch(93.5% 0.00164 16.627);
+    --color-background: oklch(23.129% 0.0063 214.626);
+    --color-border: oklch(41.283% 0.00005 271.152);
+}
+
+@theme inline {
+    --color-primary: var(--color-primary);
+    --color-tertiary: var(--color-tertiary);
+    --color-secondary: var(--color-secondary);
+    --color-text: var(--color-text);
+    --color-background: var(--color-background);
+    --color-border: var(--color-border);
+    --max-width: var(--max-width);
+}
+
+@theme {
+    --default-font:
+        'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+        Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+}
+
+@layer base {
+    /* html {
+    scroll-behavior: smooth;
+    } */
+
+    * {
+        @apply focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2;
+    }
+    body {
+        color: var(--color-text);
+        background: var(--color-background);
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-feature-settings:
+            'rlig' 1,
+            'calt' 1,
+            'ss01' 1;
+        text-rendering: optimizeLegibility;
+        font-family:
+            'Geist',
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            'Segoe UI',
+            Roboto,
+            'Helvetica Neue',
+            Arial,
+            'Noto Sans',
+            sans-serif,
+            'Apple Color Emoji',
+            'Segoe UI Emoji',
+            'Segoe UI Symbol',
+            'Noto Color Emoji';
+    }
+
+    ::selection {
+        @apply bg-primary text-background;
+    }
+
+    img {
+        @apply select-none;
+    }
+
+    button {
+        @apply cursor-pointer;
+    }
+
+    a {
+        @apply transition-colors duration-200;
+    }
+}
+
+@layer components {
+    header.header {
+        @apply sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-xl;
+    }
+
+    .nav-link {
+        @apply relative flex h-full shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3 py-3 font-semibold text-white/85 transition-colors hover:bg-white/10 hover:text-white;
+    }
+
+    .nav-link::after {
+        content: '';
+        @apply absolute bottom-1 left-3 right-3 h-0.5 origin-center scale-x-0 rounded-full bg-white transition-transform duration-200;
+    }
+
+    .nav-link:hover::after,
+    .nav-link[aria-current='page']::after {
+        @apply scale-x-100;
+    }
+
+    .live-indicator {
+        @apply size-1.5 shrink-0 rounded-full bg-red-400 ring-2 ring-red-400/20;
+    }
+
+    .mobile-link {
+        @apply flex items-center justify-between gap-3 rounded-xl border border-transparent px-3 py-3.5 text-sm font-medium text-text/80 transition hover:bg-primary/10 hover:text-primary;
+    }
+
+    .mobile-link-active {
+        @apply border-primary/15 bg-primary/10 text-primary;
+    }
+
+    .mobile-utility-link {
+        @apply rounded-xl border border-border/35 px-3 py-3 text-center text-xs font-semibold text-text/75 transition hover:border-primary/30 hover:bg-primary/10 hover:text-primary;
+    }
+
+    .ad-slot {
+        @apply flex items-center justify-center border border-dashed border-slate-300 bg-background text-center;
+    }
+}
