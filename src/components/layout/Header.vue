@@ -4,6 +4,7 @@
       import { useRoute, useRouter } from 'vue-router';
       import { useTheme } from '../../composables/useTheme';
       import MobileHeader from './MobileHeader.vue';
+      import MoreMenu from './MoreMenu.vue';
       import SearchModal from './SearchModal.vue';
 
       const { theme, toggleTheme } = useTheme();
@@ -19,17 +20,28 @@
 
       const navLinks = [
             { name: 'Home', href: '/' },
-            { name: 'Ghana', href: '/ghana' },
+            { name: 'Ghana', href: '/ghana' }, //same as home for now, 
             { name: 'Africa', href: '/africa' },
-            { name: 'Diaspora', href: '/diaspora' },
+            // { name: 'Diaspora', href: '/diaspora' },
             { name: 'World', href: '/world' },
             { name: 'Business', href: '/business' },
-            { name: 'Youth & Society', href: '/youth-society' },
+            { name: 'Youth & Society', href: '/youth-society', more: true }, // more section on desktop, but not on mobile
             { name: 'Entertainment & Culture', href: '/entertainment-culture' },
             { name: 'Sports', href: '/sports' },
+            { name: 'Featured', href: '/featured' },
             { name: 'StateWatch Live', href: '/live', live: true },
-            { name: 'Special Reports', href: '/special-reports' },
+            { name: 'Special Reports', href: '/special-reports', more: true }, // more section on desktop, but not on mobile
+            { name: 'Opinion', href: '/opinion', more: true }, // more section on desktop, but not on mobile
+            { name: 'Fact Check', href: '/fact-check', more: true }, // more section on desktop, but not on mobile
+            { name: 'Health', href: '/health' },
+            { name: 'Education', href: '/education' },
+            { name: 'Science & Technology', href: '/science-technology' },
+            { name: 'Environment', href: '/environment', more: true }, // more section on desktop, but not on mobile
+            { name: 'Lifestyle', href: '/lifestyle', more: true }, // more section on desktop, but not on mobile
+            { name: 'Travel', href: '/travel', more: true }, // more section on desktop, but not on mobile
       ];
+      const primaryNavLinks = navLinks.filter((link) => !link.more);
+      const moreNavLinks = navLinks.filter((link) => link.more);
 </script>
 
 <template>
@@ -52,7 +64,7 @@
 
       <header class="header">
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 lg:py-4">
-                  <a href="/" class="group flex min-w-0 shrink items-center gap-3" aria-label="StateWatch GH home">
+                  <router-link to="/" class="group flex min-w-0 shrink items-center gap-3" aria-label="StateWatch GH home">
                         <span
                           class="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary ring-4 ring-primary/10 transition group-hover:ring-primary/20 sm:size-12">
                               <img src="/state-watch-gh.png" alt="" class="size-full object-cover" />
@@ -65,7 +77,7 @@
                                     The News That Never Sleeps
                               </span>
                         </span>
-                  </a>
+                  </router-link>
 
                   <div class="flex shrink-0 items-center gap-2 sm:gap-3">
                         <button type="button"
@@ -98,15 +110,17 @@
             </div>
 
             <nav class="mx-auto hidden max-w-7xl px-4 pb-3 md:block" aria-label="Main navigation">
-                  <div class="rounded-2xl bg-primary px-2 shadow-md shadow-primary/10">
-                        <div
-                          class="flex items-stretch justify-between overflow-x-auto py-1.5 scrollbar-none [&::-webkit-scrollbar]:hidden">
-                              <a v-for="link in navLinks" :key="link.href" :href="link.href" class="nav-link"
-                                :aria-current="route.path === link.href ? 'page' : undefined">
-                                    <span v-if="link.live" class="live-indicator" aria-hidden="true" />
-                                    {{ link.name }}
-                              </a>
+                  <div class="flex items-center rounded-2xl bg-primary px-2 shadow-md shadow-primary/10">
+                        <div class="min-w-0 flex-1 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden">
+                              <div class="flex w-max items-stretch py-1.5">
+                                    <router-link v-for="link in primaryNavLinks" :key="link.href" :to="link.href" class="nav-link"
+                                      :aria-current="route.path === link.href ? 'page' : undefined">
+                                          <span v-if="link.live" class="live-indicator" aria-hidden="true" />
+                                          {{ link.name }}
+                                    </router-link>
+                              </div>
                         </div>
+                        <MoreMenu :links="moreNavLinks" />
                   </div>
             </nav>
       </header>

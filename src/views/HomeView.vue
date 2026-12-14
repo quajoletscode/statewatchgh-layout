@@ -153,7 +153,7 @@
     <div>
       <p class="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary sm:text-xs">
         <span class="size-1.5 rounded-full bg-primary" aria-hidden="true" />
-        Independent journalism · Ghana &amp; beyond
+        Beyond Headlines • Beyond Borders
       </p>
       <h1 class="max-w-3xl text-3xl font-bold leading-[1.08] tracking-tight text-text sm:text-4xl lg:text-5xl">
         The stories shaping <span class="text-primary">our world.</span>

@@ -1,5 +1,12 @@
 <script setup lang="ts">
   import { ArrowRightIcon } from '@lucide/vue';
+  import FacebookIcon from '../icons/FacebookIcon.vue';
+  import InstagramIcon from '../icons/InstagramIcon.vue';
+  import LinkedInIcon from '../icons/LinkedInIcon.vue';
+  import TiktokIcon from '../icons/TiktokIcon.vue';
+  import WhatsAppIcon from '../icons/WhatsAppIcon.vue';
+  import XTwitterIcon from '../icons/XTwitterIcon.vue';
+  import YouTubeIcon from '../icons/YouTubeIcon.vue';
 
   const currentYear = new Date().getFullYear();
 
@@ -16,6 +23,16 @@
     { name: 'Special Reports', href: '/special-reports' },
     { name: 'Contact', href: '/#contact' },
     { name: 'Advertise', href: '/#advertise' },
+  ];
+
+  const socialNetworks = [
+    { name: 'Facebook', icon: FacebookIcon, link: 'https://www.facebook.com/StateWatchGH' },
+    { name: 'X', icon: XTwitterIcon, link: 'https://x.com/StateWatchGH' },
+    { name: 'TikTok', icon: TiktokIcon, link: 'https://www.tiktok.com/@statewatchgh' },
+    { name: 'Instagram', icon: InstagramIcon, link: 'https://www.instagram.com/statewatchgh' },
+    { name: 'LinkedIn', icon: LinkedInIcon, link: 'https://www.linkedin.com/in/statewatch-gh-534868455' },
+    { name: 'YouTube', icon: YouTubeIcon, link: 'https://youtube.com/@statewatchgh?si=fGZFt5SxN6rD9vD5' },
+    { name: 'WhatsApp', icon: WhatsAppIcon, link: 'https://wa.me/@statewatchgh' },
   ];
 </script>
 
@@ -90,13 +107,18 @@
           </div>
 
           <div>
-            <h2 class="text-[10px] font-bold uppercase tracking-[0.17em] ">
-              social media
-            </h2>
-            <p>facebook</p>
-            <p>X</p>
-            <p>TikTok</p>
-            <p>Instagram</p>
+            <h2 class="text-[10px] font-bold uppercase tracking-[0.17em]">Social media</h2>
+            <ul class="mt-4 flex flex-wrap gap-2" aria-label="Social media">
+              <li v-for="social in socialNetworks" :key="social.name">
+                <router-link :to="social.link" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex size-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/75 transition hover:border-primary/40 hover:bg-primary/20 hover:text-white"
+                  role="img"
+                  :aria-label="social.name"
+                >
+                  <component :is="social.icon" aria-hidden="true" />
+                </router-link>
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -104,8 +126,12 @@
 
       <div
         class="flex flex-col gap-2 border-t border-white/15 pt-5 text-[11px] text-white/55 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {{ currentYear }} StateWatch GH. All rights reserved.</p>
-        <p>Independent journalism · Ghana &amp; beyond</p>
+        <p>© {{ currentYear }} StateWatch GH. All rights reserved.
+
+        </p>
+        <p>
+          Beyond Headlines • Beyond Borders
+        </p>
       </div>
     </div>
   </footer>

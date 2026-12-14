@@ -82,13 +82,13 @@
         enter-to-class="translate-x-0" leave-active-class="transition-transform duration-200 ease-in"
         leave-from-class="translate-x-0" leave-to-class="translate-x-full" @after-leave="afterMenuLeave">
         <aside v-if="isMobileMenuOpen" id="mobile-navigation" ref="menuPanel"
-          class="fixed inset-y-0 right-0 z-101 flex w-full max-w-md flex-col overflow-y-auto border-l border-border/30 bg-background text-text shadow-2xl md:hidden"
+          class="fixed inset-y-0 right-0 z-101 flex w-full max-w-md flex-col overflow-y-auto bg-background text-text shadow-2xl md:hidden"
           role="dialog" aria-modal="true" aria-label="Mobile navigation">
           <div class="flex items-center justify-between bg-primary px-6 py-5 text-white">
-            <a href="/" class="group leading-tight" aria-label="StateWatch GH home" @click="closeMobileMenu">
+            <router-link to="/" class="group leading-tight" aria-label="StateWatch GH home" @click="closeMobileMenu">
               <span class="block text-lg font-bold tracking-tight">StateWatch GH</span>
               <span class="mt-1 block text-xs text-white/75">The News That Never Sleeps</span>
-            </a>
+            </router-link>
             <button type="button" @click="closeMobileMenu"
               class="flex size-10 items-center justify-center rounded-full text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-white"
               aria-label="Close navigation menu">
@@ -110,7 +110,7 @@
               </button>
             </div>
             <nav aria-label="Mobile main navigation" class="space-y-1">
-              <a v-for="link in links" :key="link.href" :href="link.href" class="mobile-link"
+              <router-link v-for="link in links" :key="link.href" :to="link.href" class="mobile-link"
                 :class="{ 'mobile-link-active': route.path === link.href }"
                 :aria-current="route.path === link.href ? 'page' : undefined" @click="closeMobileMenu">
                 <span class="flex min-w-0 items-center gap-3">
@@ -125,7 +125,7 @@
                   <span class="size-1.5 rounded-full bg-red-500" aria-hidden="true" />
                   Live
                 </span>
-              </a>
+              </router-link>
             </nav>
 
             <div class="mt-7 border-t border-border/30 pt-5">
