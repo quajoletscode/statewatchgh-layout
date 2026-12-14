@@ -110,7 +110,7 @@
             <h2 class="text-[10px] font-bold uppercase tracking-[0.17em]">Social media</h2>
             <ul class="mt-4 flex flex-wrap gap-2" aria-label="Social media">
               <li v-for="social in socialNetworks" :key="social.name">
-                <a :to="social.link" target="_blank" rel="noopener noreferrer"
+                <a :href="social.link" target="_blank" rel="noopener noreferrer"
                   class="inline-flex size-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/75 transition hover:border-primary/40 hover:bg-primary/20 hover:text-white"
                   role="img"
                   :aria-label="social.name"
